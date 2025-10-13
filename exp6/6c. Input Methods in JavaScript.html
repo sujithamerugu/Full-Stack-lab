@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Input Methods</title>
+</head>
+<body>
+    <h1>JavaScript Input Methods</h1>
+
+    <script>
+        // 1. Prompt box
+        let name = prompt("Enter your name:");
+        document.write("Hello, " + name + "!<br>");
+
+        // 2. Input via HTML form (basic example)
+    </script>
+
+    <form onsubmit="displayInput(event)">
+        <label for="userInput">Enter something: </label>
+        <input type="text" id="userInput">
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="formOutput"></p>
+
+    <script>
+        function displayInput(event) {
+            event.preventDefault();
+            const userInput = document.getElementById("userInput").value;
+            document.getElementById("formOutput").innerText = "You entered: " + userInput;
+        }
+    </script>
+</body>
+</html>
+ 
