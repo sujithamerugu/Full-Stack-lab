@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Functions and Events</title>
+</head>
+<body>
+    <h2>Enter a number:</h2>
+    <input type="number" id="numInput" />
+    <br><br>
+
+    <button onclick="displayFactorial()">Factorial</button>
+    <button onclick="displayFibonacci()">Fibonacci</button>
+    <button onclick="displayPrimes()">Prime Numbers</button>
+    <button onclick="displayPalindrome()">Palindrome Check</button>
+
+    <h3>Output:</h3>
+    <div id="output"></div>
+
+    <script>
+        // Functions from part a
+        function factorial(n) {
+            if (n < 0) return "Invalid input";
+            let fact = 1;
+            for (let i = 2; i <= n; i++) fact *= i;
+            return fact;
+        }
+
+        function fibonacci(n) {
+            let fib = [0, 1];
+            if (n === 0) return [0];
+            if (n === 1) return fib.slice(0, 2);
+            
+            while (true) {
+                let next = fib[fib.length - 1] + fib[fib.length - 2];
+                if (next > n) break;
+                fib.push(next);
+            }
+            return fib;
+        }
+
+        function primesUpTo(n) {
+            let primes = [];
+            for (let i = 2; i <= n; i++) {
+                let isPrime = true;
+                for (let j = 2; j <= Math.sqrt(i); j++) {
+                    if (i % j === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+                if (isPrime) primes.push(i);
+            }
+            return primes;
+        }
+
+        function isPalindrome(n) {
+            let str = n.toString();
+            return str === str.split('').reverse().join('');
+        }
+
+        // Display functions
+        function displayFactorial() {
+            let num = parseInt(document.getElementById('numInput').value);
+            if (isNaN(num) || num < 0) {
+                output.innerText = "Please enter a non-negative integer.";
+                return;
+            }
+            output.innerText = `Factorial of ${num} is ${factorial(num)}`;
+        }
+
+        function displayFibonacci() {
+            let num = parseInt(document.getElementById('numInput').value);
+            if (isNaN(num) || num < 0) {
+                output.innerText = "Please enter a non-negative integer.";
+                return;
+            }
+            output.innerText = `Fibonacci series up to ${num}: ${fibonacci(num).join(', ')}`;
+        }
+
+        function displayPrimes() {
+            let num = parseInt(document.getElementById('numInput').value);
+            if (isNaN(num) || num < 2) {
+                output.innerText = "Please enter an integer greater than or equal to 2.";
+                return;
+            }
+            output.innerText = `Prime numbers up to ${num}: ${primesUpTo(num).join(', ')}`;
+        }
+
+        function displayPalindrome() {
+            let num = document.getElementById('numInput').value.trim();
+            if (!num) {
+                output.innerText = "Please enter a number.";
+                return;
+            }
+            output.innerText = `${num} is ${isPalindrome(num) ? '' : 'not '}a palindrome.`;
+        }
+    </script>
+</body>
+</html>
