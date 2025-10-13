@@ -1,0 +1,13 @@
+<script>
+    let amount = parseInt(prompt("Enter the deposited amount:"));
+    let denominations = [100, 50, 20, 10, 5, 2, 1];
+
+    document.write("<h3>Denominations:</h3>");
+    for (let note of denominations) {
+        let count = Math.floor(amount / note);
+        if (count > 0) {
+            document.write(`${count} - ${note}'s<br>`);
+        }
+        amount %= note;
+    }
+</script>

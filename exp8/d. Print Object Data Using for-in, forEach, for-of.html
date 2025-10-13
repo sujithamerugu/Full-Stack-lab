@@ -1,0 +1,24 @@
+<script>
+    const person = {
+        name: "John",
+        age: 30,
+        city: "New York"
+    };
+
+    document.write("<h3>Using for-in:</h3>");
+    for (let key in person) {
+        document.write(key + ": " + person[key] + "<br>");
+    }
+
+    const arr = ["Apple", "Banana", "Cherry"];
+
+    document.write("<h3>Using forEach:</h3>");
+    arr.forEach((item, index) => {
+        document.write(index + ": " + item + "<br>");
+    });
+
+    document.write("<h3>Using for-of:</h3>");
+    for (let fruit of arr) {
+        document.write(fruit + "<br>");
+    }
+</script>
