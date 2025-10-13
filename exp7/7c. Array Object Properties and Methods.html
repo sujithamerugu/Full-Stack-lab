@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Object Example</title>
+</head>
+<body>
+    <h2>Array Object Properties and Methods</h2>
+    <p id="arrayOutput"></p>
+
+    <script>
+        let fruits = ["Apple", "Banana", "Mango"];
+
+        // Methods
+        fruits.push("Orange");      // Add at end
+        fruits.unshift("Pineapple"); // Add at beginning
+        fruits.pop();               // Remove last
+        fruits.sort();              // Sort alphabetically
+
+        // Property
+        let length = fruits.length;
+
+        document.getElementById("arrayOutput").innerHTML = `
+            Sorted Fruits: ${fruits.join(", ")}<br>
+            Total Fruits: ${length}
+        `;
+    </script>
+</body>
+</html>

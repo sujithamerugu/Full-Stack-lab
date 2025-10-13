@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math Object Example</title>
+</head>
+<body>
+    <h2>Math Object Properties and Methods</h2>
+    <p id="mathOutput"></p>
+
+    <script>
+        let pi = Math.PI;
+        let sqrt = Math.sqrt(49);
+        let power = Math.pow(2, 4);
+        let random = Math.random(); // Random number between 0 and 1
+
+        document.getElementById("mathOutput").innerHTML = `
+            PI: ${pi}<br>
+            √49: ${sqrt}<br>
+            2<sup>4</sup>: ${power}<br>
+            Random number: ${random.toFixed(2)}
+        `;
+    </script>
+</body>
+</html>

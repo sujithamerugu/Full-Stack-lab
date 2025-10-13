@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User-defined Object</title>
+</head>
+<body>
+    <h2>User-Defined Object Example</h2>
+    <p id="userObjectOutput"></p>
+
+    <script>
+        // Constructor Function
+        function Person(name, age) {
+            this.name = name;
+            this.age = age;
+
+            // Method
+            this.canVote = function () {
+                return this.age >= 18 ? "Yes" : "No";
+            };
+
+            // Accessor (getter)
+            this.getInfo = function () {
+                return `Name: ${this.name}, Age: ${this.age}`;
+            };
+
+            // Accessor (setter)
+            this.setAge = function (newAge) {
+                this.age = newAge;
+            };
+        }
+
+        // Create Object
+        let voter = new Person("John Doe", 20);
+
+        // Change age using setter
+        voter.setAge(17);
+
+        document.getElementById("userObjectOutput").innerHTML = `
+            ${voter.getInfo()}<br>
+            Can Vote? ${voter.canVote()}
+        `;
+    </script>
+</body>
+</html>

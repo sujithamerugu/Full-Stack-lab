@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RegExp Object Example</title>
+</head>
+<body>
+    <h2>RegExp Object Properties and Methods</h2>
+    <p id="regexOutput"></p>
+
+    <script>
+        let sentence = "The rain in Spain falls mainly on the plain.";
+        let pattern = /ain/g; // global match
+        let matches = sentence.match(pattern);
+        let testResult = pattern.test(sentence);
+
+        document.getElementById("regexOutput").innerHTML = `
+            Sentence: ${sentence}<br>
+            Matches for 'ain': ${matches}<br>
+            Does it contain 'ain'? ${testResult}
+        `;
+    </script>
+</body>
+</html>

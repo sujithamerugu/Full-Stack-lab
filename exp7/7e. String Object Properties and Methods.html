@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>String Object Example</title>
+</head>
+<body>
+    <h2>String Object Properties and Methods</h2>
+    <p id="stringOutput"></p>
+
+    <script>
+        let text = " Hello, JavaScript! ";
+
+        let trimmed = text.trim();
+        let length = text.length;
+        let upper = text.toUpperCase();
+        let substring = text.substring(8, 18);
+
+        document.getElementById("stringOutput").innerHTML = `
+            Original: "${text}"<br>
+            Trimmed: "${trimmed}"<br>
+            Length: ${length}<br>
+            Uppercase: ${upper}<br>
+            Substring (8–18): ${substring}
+        `;
+    </script>
+</body>
+</html>

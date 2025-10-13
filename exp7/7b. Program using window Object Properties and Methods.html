@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Window Object Example</title>
+</head>
+<body>
+    <h1>Using Window Object</h1>
+    <button onclick="showWindowInfo()">Show Window Info</button>
+    <button onclick="openNewWindow()">Open New Window</button>
+
+    <p id="output"></p>
+
+    <script>
+        function showWindowInfo() {
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let locationHref = window.location.href;
+
+            document.getElementById("output").innerHTML = `
+                <strong>Window Width:</strong> ${width}px<br>
+                <strong>Window Height:</strong> ${height}px<br>
+                <strong>Current URL:</strong> ${locationHref}
+            `;
+        }
+
+        function openNewWindow() {
+            // Opens a new browser window
+            window.open("https://www.example.com", "_blank", "width=500,height=500");
+        }
+
+        // Alert on load using window.alert()
+        window.alert("Welcome! This is a message from window.alert()");
+    </script>
+</body>
+</html>

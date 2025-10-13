@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Object Example</title>
+</head>
+<body>
+    <h1>Using Document Object</h1>
+    <p id="info"></p>
+
+    <script>
+        // Using document object properties
+        let title = document.title;
+        let url = document.URL;
+        let lastModified = document.lastModified;
+
+        // Using document object methods
+        document.getElementById("info").innerHTML = `
+            <strong>Document Title:</strong> ${title} <br>
+            <strong>Document URL:</strong> ${url} <br>
+            <strong>Last Modified:</strong> ${lastModified}
+        `;
+
+        // Using document.write (not recommended for modern apps, but still valid for demo)
+        document.write("<hr><p>This line is written using <code>document.write()</code>.</p>");
+    </script>
+</body>
+</html>
+
